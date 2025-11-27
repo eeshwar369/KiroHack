@@ -1,0 +1,20 @@
+name: verify_spec
+description: Verify spec compliance before deployment
+
+trigger:
+  event: pre_deploy
+
+action:
+  run: |
+    node -e "
+    const { ValidationService } = require('./dist/services/ValidationService');
+    const validator = new ValidationService();
+    validator.validateAll(process.env.MICROSITE_ID).then(result => {
+      if (!result.valid) {
+        console.error('Validation failed:', result.errors);
+        process.exit(1);
+      }
+      console.log('✓ All validations passed');
+    });
+    "
+  description: Run accessibility and SEO validation checks

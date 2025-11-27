@@ -1,0 +1,20 @@
+name: generate_thumbnails
+description: Generate thumbnail images when assets are saved
+
+trigger:
+  event: file.save
+  paths:
+    - "storage/**/assets/**/*.{jpg,jpeg,png,gif}"
+
+action:
+  run: |
+    node -e "
+    const { HookService } = require('./dist/services/HookService');
+    const hookService = new HookService();
+    hookService.executeHook('generate_thumbnails', {
+      filePath: process.env.FILEPATH,
+      event: 'file.save',
+      timestamp: new Date()
+    });
+    "
+  description: Generate 150px, 300px, and 600px width thumbnails
