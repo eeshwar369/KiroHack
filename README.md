@@ -263,17 +263,7 @@ This project was built for the Kiroween Hackathon. Contributions are welcome!
 
 MIT License - see LICENSE file for details
 
-## 🏆 Hackathon Submission
 
-**Category**: Frankenstein (stitches legacy aesthetics + modern services)
-
-**Bonus Categories**: Most Creative, Costume Contest
-
-**Key Highlights**:
-- Deep Kiro integration (specs, hooks, steering, MCP)
-- Production-ready code with comprehensive testing
-- Unique retro aesthetic with modern deployment
-- Practical value for marketing and creative projects
 
 ## 👻 Demo
 
